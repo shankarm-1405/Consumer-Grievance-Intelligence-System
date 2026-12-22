@@ -1,0 +1,89 @@
+# Team GLIMMER — Stage 2 Prototype Configuration
+# Problem 4: Predictive Maintenance of Distribution Transformers (DTs)
+# Odisha Energy Innovation Hackathon 2027
+#
+# Current Phase: Phase 1 (Foundation Only)
+# Do NOT hardcode real dataset values, statistics, or column names here.
+
+project:
+  name: "Predictive Maintenance of Distribution Transformers (DTs)"
+  team: "Team GLIMMER"
+  hackathon: "Odisha Energy Innovation Hackathon 2027"
+  problem_id: "PROBLEM 4"
+  phase: "Phase 1 - Foundation Only"
+
+reproducibility:
+  random_seed: 42
+
+prediction:
+  prediction_horizon_days: 30
+  prediction_frequency: weekly
+  feature_windows_days:
+    - 7
+    - 30
+    - 90
+
+# Risk band definitions (Phase 7).
+# high_min_probability uses the Phase 5 validation-selected synthetic threshold
+# (never tuned on protected test data). medium_min_probability, coverage, and
+# freshness thresholds below are SYNTHETIC CONFIGURATION DEFAULTS and must be
+# reviewed/calibrated locally on official data before real-world use.
+risk_bands:
+  labels:
+    - "HIGH"
+    - "MEDIUM"
+    - "LOW"
+    - "INSUFFICIENT DATA"
+  thresholds:
+    high_min_probability: 0.413188
+    medium_min_probability: 0.25
+    min_history_days: 30
+    max_missing_fraction: 0.35
+    max_data_age_days: 14
+
+# Explainability settings (Phase 7).
+# SHAP is optional: if not installed or incompatible, predictions remain valid
+# and explainability is honestly recorded as unavailable (never fabricated).
+explainability:
+  shap_enabled: true
+  max_reasons: 3
+  random_seed: 42
+
+operations:
+  # Configurable maintenance crew capacity for advisory inspection prioritization.
+  # Values below are SYNTHETIC DEMONSTRATION ASSUMPTIONS for Phase 5 only,
+  # NOT real utility staffing commitments. Update locally for real operations.
+  crew_capacity:
+    crews_available: 1
+    inspections_per_crew_per_week: 5
+    total_weekly_capacity: 5
+
+# Transparent rule-based baseline assumptions (Phase 5 reference method only).
+# These are SYNTHETIC DEMONSTRATION DEFAULTS — NOT validated real-world
+# engineering thresholds. Replace locally from official utility standards.
+baseline:
+  fixed_interval_days: 90
+  overload_ratio_threshold: 0.90
+  oil_temp_warning_c: 80.0
+  weights:
+    fixed_interval: 0.30
+    overload: 0.40
+    oil_temperature: 0.30
+
+paths:
+  # Default mode uses synthetic data only. Switch to "real" only locally with
+  # official hackathon data stored inside gitignored directories.
+  data_mode: "synthetic"
+  inputs:
+    synthetic_dir: "data/synthetic"
+    real_dir: "data/real"
+  outputs:
+    synthetic_dir: "outputs/synthetic"
+    real_dir: "outputs/real"
+  models_dir: "models"
+
+# Schema mapping is intentionally EMPTY in Phase 1.
+# Do NOT assume or invent dataset column names.
+# Once the official Data Guide is downloaded locally, populate exact source
+# column mappings here without committing sensitive data or real samples.
+schema_mapping: {}

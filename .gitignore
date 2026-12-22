@@ -1,0 +1,29 @@
+# Virtual environments
+.venv/
+
+# Python cache and bytecode
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Environment variables and local secrets
+.env
+
+# IDE settings
+.vscode/
+.idea/
+
+# Data privacy & security: never commit datasets, real outputs, or trained models
+data/
+outputs/real/
+outputs/synthetic/
+models/
+# Keep source code package src/models/*.py trackable while root models/ and caches stay ignored
+!src/models/
+!src/models/*.py
+*.csv
+*.parquet
+*.xlsx
+*.joblib
+*.pkl
+*.log
